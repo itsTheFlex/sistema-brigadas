@@ -1,0 +1,21 @@
+id,nombre,tipo,sector
+E1,Estacion de Bomberos Centro,estacion,Centro
+E2,Estacion de Bomberos Norte,estacion,Norte
+E3,Base Cruz Roja Sur,estacion,Sur
+H1,Hospital General,hospital,Centro
+H2,Hospital del Norte,hospital,Norte
+H3,Clinica Oriente,hospital,Oriente
+Z1,Mercado Centro,zona,Centro
+Z2,Colonia Norte,zona,Norte
+Z3,Parque Industrial,zona,Oriente
+Z4,Colonia Sur,zona,Sur
+Z5,Ciudad Universitaria,zona,Poniente
+Z6,Fraccionamiento Las Lomas,zona,Sur
+C1,Cruce Av. Juarez y Madero,cruce,Centro
+C2,Glorieta Norte,cruce,Norte
+C3,Cruce Av. Oriente,cruce,Oriente
+C4,Cruce Blvd. Sur,cruce,Sur
+C5,Cruce Poniente,cruce,Poniente
+C6,Periferico Noreste,cruce,Norte
+C7,Periferico Sureste,cruce,Oriente
+C8,Periferico Suroeste,cruce,Sur

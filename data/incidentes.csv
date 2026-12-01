@@ -1,0 +1,7 @@
+id,descripcion,zona,tipo
+I1,Incendio en local del mercado,Z1,incendio
+I2,Persona con infarto,Z2,medico
+I3,Fuga quimica en bodega,Z3,quimico
+I4,Choque con lesionados,Z4,medico
+I5,Persona atrapada en elevador,Z5,rescate
+I6,Caida de adulto mayor,Z6,medico

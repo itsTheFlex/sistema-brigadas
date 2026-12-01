@@ -1,0 +1,8 @@
+id,nombre,base,capacidades
+B1,Ambulancia A1,E3,medico
+B2,Ambulancia A2,E1,medico
+B3,Camion de Bomberos Centro,E1,incendio|rescate
+B4,Camion de Bomberos Norte,E2,incendio|rescate
+B5,Unidad de Rescate Norte,E2,rescate|medico
+B6,Unidad de Materiales Peligrosos,E3,incendio|quimico
+B7,Ambulancia A3,E2,medico

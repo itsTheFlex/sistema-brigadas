@@ -1,0 +1,194 @@
+
+======================================================================
+  DATOS CARGADOS Y CONSTRUCCION DEL GRAFO
+======================================================================
+Vertices (ubicaciones): 20
+Calles (sin direccion): 30
+Arcos dirigidos en la lista de adyacencia: 56
+  estacion  (3): E1 Estacion de Bomberos Centro, E2 Estacion de Bomberos Norte, E3 Base Cruz Roja Sur
+  hospital  (3): H1 Hospital General, H2 Hospital del Norte, H3 Clinica Oriente
+  zona      (6): Z1 Mercado Centro, Z2 Colonia Norte, Z3 Parque Industrial, Z4 Colonia Sur, Z5 Ciudad Universitaria, Z6 Fraccionamiento Las Lomas
+  cruce     (8): C1 Cruce Av. Juarez y Madero, C2 Glorieta Norte, C3 Cruce Av. Oriente, C4 Cruce Blvd. Sur, C5 Cruce Poniente, C6 Periferico Noreste, C7 Periferico Sureste, C8 Periferico Suroeste
+Brigadas: 7   Incidentes activos: 6
+
+Lista de adyacencia (destino, minutos):
+  E1 : C1(3), H1(4)
+  E2 : C2(2), Z2(5)
+  E3 : C4(2), Z4(4)
+  H1 : C1(2), E1(4)
+  H2 : C2(3)
+  H3 : C3(2), Z3(3)
+  Z1 : C1(2)
+  Z2 : C2(4), E2(5), C6(3)
+  Z3 : C3(4), H3(3)
+  Z4 : C4(3), E3(4)
+  Z5 : C5(3), C2(9)
+  Z6 : C7(4)
+  C1 : E1(3), H1(2), Z1(2), C2(6), C3(7), C4(6), C5(5)
+  C2 : C1(6), E2(2), H2(3), Z2(4), C6(5)
+  C3 : C1(7), H3(2), Z3(4), C6(4), C7(5)
+  C4 : C1(6), E3(2), Z4(3), C7(6), C8(5)
+  C5 : C1(5), Z5(3), C8(7)
+  C6 : C2(5), C3(4), Z2(3), Z3(6)
+  C7 : C3(5), C4(6)
+  C8 : C4(5), C5(7), Z6(3)
+
+======================================================================
+  1) BFS - Cobertura de cada estacion de emergencia
+======================================================================
+
+E1 Estacion de Bomberos Centro: alcanza 20 de 20 ubicaciones
+   a 0 calle(s): E1
+   a 1 calle(s): C1, H1
+   a 2 calle(s): C2, C3, C4, C5, Z1
+   a 3 calle(s): C6, C7, C8, E2, E3, H2, H3, Z2, Z3, Z4, Z5
+   a 4 calle(s): Z6
+   NO alcanzables: ninguna
+
+E2 Estacion de Bomberos Norte: alcanza 20 de 20 ubicaciones
+   a 0 calle(s): E2
+   a 1 calle(s): C2, Z2
+   a 2 calle(s): C1, C6, H2
+   a 3 calle(s): C3, C4, C5, E1, H1, Z1, Z3
+   a 4 calle(s): C7, C8, E3, H3, Z4, Z5
+   a 5 calle(s): Z6
+   NO alcanzables: ninguna
+
+E3 Base Cruz Roja Sur: alcanza 20 de 20 ubicaciones
+   a 0 calle(s): E3
+   a 1 calle(s): C4, Z4
+   a 2 calle(s): C1, C7, C8
+   a 3 calle(s): C2, C3, C5, E1, H1, Z1, Z6
+   a 4 calle(s): C6, E2, H2, H3, Z2, Z3, Z5
+   NO alcanzables: ninguna
+
+Ejemplo: ruta con MENOS calles de E1 a Z3: E1 -> C1 -> C3 -> Z3
+
+======================================================================
+  2) KOSARAJU - Componentes fuertemente conexas (calles de un sentido)
+======================================================================
+Se encontraron 1 componente(s):
+  C1 (20 ubicaciones): C1, C2, C3, C4, C5, C6, C7, C8, E1, E2, E3, H1, H2, H3, Z1, Z2, Z3, Z4, Z5, Z6
+Interpretacion: desde cualquier ubicacion se puede ir a cualquier otra y regresar.
+
+======================================================================
+  3) DIJKSTRA - Ruta mas rapida
+======================================================================
+E1 Estacion de Bomberos Centro  ->  Z6 Fraccionamiento Las Lomas
+Tiempo minimo: 17 min
+Ruta: E1 -> C1 -> C4 -> C8 -> Z6
+
+======================================================================
+  4) KRUSKAL - Red de fibra optica de costo minimo
+======================================================================
+  C1  - Z1   costo 6
+  C3  - H3   costo 6
+  C2  - E2   costo 7
+  C4  - E3   costo 7
+  C1  - H1   costo 8
+  H3  - Z3   costo 8
+  C2  - H2   costo 9
+  C5  - Z5   costo 9
+  C6  - Z2   costo 9
+  C4  - Z4   costo 10
+  C8  - Z6   costo 10
+  E1  - H1   costo 10
+  C2  - Z2   costo 11
+  C7  - Z6   costo 12
+  C3  - C6   costo 13
+  C4  - C8   costo 14
+  C1  - C5   costo 16
+  C3  - C7   costo 16
+  C1  - C4   costo 18
+Conexiones elegidas: 19  (n - 1 = 19)
+Costo de la red minima: 199  vs  cablear todas las calles: 389
+Conecta toda la ciudad: SI
+La red de calles completa es arbol?  False - Tiene 30 aristas y un arbol de 20 vertices necesita 19
+La red de fibra propuesta es arbol?  True - Es conexo, no tiene ciclos y tiene n-1 aristas
+
+======================================================================
+  5) BIPARTITO - Validacion antes de asignar
+======================================================================
+Grafo brigadas-incidentes: ES bipartito
+  Lado 0: B1, B2, B3, B4, B5, B6, B7
+  Lado 1: I1, I2, I3, I4, I5, I6
+Compatibilidades (que brigadas pueden atender cada incidente):
+  I1 (incendio): B3, B4, B6
+  I2 (medico  ): B1, B2, B5, B7
+  I3 (quimico ): B6
+  I4 (medico  ): B1, B2, B5, B7
+  I5 (rescate ): B3, B4, B5
+  I6 (medico  ): B1, B2, B5, B7
+
+Comparacion - la red de calles es bipartita? False (la calle C1-H1 cierra un ciclo impar)
+
+======================================================================
+  6) HUNGARO - Asignacion brigada -> incidente con tiempo total minimo
+======================================================================
+
+I1 Incendio en local del mercado [incendio] en Z1 Mercado Centro
+   Brigada: B3 Camion de Bomberos Centro (base E1) - 5 min
+   Ruta: E1 -> C1 -> Z1
+   Hospital mas cercano: H1 (4 min) Z1 -> C1 -> H1
+
+I2 Persona con infarto [medico] en Z2 Colonia Norte
+   Brigada: B5 Unidad de Rescate Norte (base E2) - 5 min
+   Ruta: E2 -> Z2
+   Hospital mas cercano: H2 (7 min) Z2 -> C2 -> H2
+
+I3 Fuga quimica en bodega [quimico] en Z3 Parque Industrial
+   Brigada: B6 Unidad de Materiales Peligrosos (base E3) - 17 min
+   Ruta: E3 -> C4 -> C7 -> C3 -> Z3
+   Hospital mas cercano: H3 (3 min) Z3 -> H3
+
+I4 Choque con lesionados [medico] en Z4 Colonia Sur
+   Brigada: B1 Ambulancia A1 (base E3) - 4 min
+   Ruta: E3 -> Z4
+   Hospital mas cercano: H1 (11 min) Z4 -> C4 -> C1 -> H1
+
+I5 Persona atrapada en elevador [rescate] en Z5 Ciudad Universitaria
+   Brigada: B4 Camion de Bomberos Norte (base E2) - 16 min
+   Ruta: E2 -> C2 -> C1 -> C5 -> Z5
+   Hospital mas cercano: H1 (10 min) Z5 -> C5 -> C1 -> H1
+
+I6 Caida de adulto mayor [medico] en Z6 Fraccionamiento Las Lomas
+   Brigada: B2 Ambulancia A2 (base E1) - 17 min
+   Ruta: E1 -> C1 -> C4 -> C8 -> Z6
+   Hospital mas cercano: H3 (11 min) Z6 -> C7 -> C3 -> H3
+
+Incidentes cubiertos: 6 de 6   Tiempo total de respuesta: 64 min
+Todos los incidentes cubiertos; sobran brigadas libres (pareo que satura a los incidentes).
+
+======================================================================
+  ESCENARIO: obras y accidente cambian la ciudad
+======================================================================
+Cambios:
+  - Obra cierra la unica salida de Las Lomas (calle Z6 -> C7, un sentido).
+  - Accidente bloquea el Blvd. Sur (calle C1 - C4, ambos sentidos).
+
+Kosaraju: 1 componente(s) -> 2 componente(s)
+   componente: C1, C2, C3, C4, C5, C6, C7, C8, E1, E2, E3, H1, H2, H3, Z1, Z2, Z3, Z4, Z5
+   componente: Z6
+
+Dijkstra E1 -> Z6:
+   antes  : 17 min  E1 -> C1 -> C4 -> C8 -> Z6
+   despues: 18 min  E1 -> C1 -> C5 -> C8 -> Z6
+
+Asignacion (Hungaro):
+   Incidente Antes                 Despues               
+   I1        B3 5 min              B3 5 min              
+   I2        B5 5 min              B5 5 min              
+   I3        B6 17 min             B6 17 min             
+   I4        B1 4 min              B1 4 min              
+   I5        B4 16 min             B4 16 min             
+   I6        B2 17 min             B2 18 min             
+   Tiempo total: 64 min -> 65 min
+
+Hospital mas cercano desde Las Lomas (Z6):
+   antes  : H3 (11 min)
+   despues: NINGUNO (inalcanzable)
+
+Interpretacion: la ambulancia aun puede ENTRAR a Las Lomas, pero ya no puede
+salir hacia un hospital. Kosaraju lo detecta como componente aislada; la
+mejora propuesta es habilitar Z6 -> C8 en doble sentido mientras dura la obra.
+(Use la opcion 'Recargar datos' para volver a la ciudad original.)
